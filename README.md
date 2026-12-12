@@ -230,11 +230,17 @@ Also make sure to select **DBIP / GeoIP 2 (Php)** in **System > Geolocation**:
 
 ### Behind a reverse proxy?
 
-If you are running Matomo [behind a reverse proxy](https://matomo.org/faq/how-to-install/faq_98/), add this to your
-config.ini.php:
+For an HTTPS reverse proxy, configure `/data/config/config.ini.php` as shown
+below. Replace the example hostnames with the values your proxy sends to Matomo.
+See Matomo's [reverse proxy guide](https://matomo.org/faq/how-to-install/faq_98/).
 
-```
+List the public hostname from `X-Forwarded-Host` in `trusted_hosts[]`. If the
+proxy rewrites `Host`, include the hostname it sends in that header as well.
+
+```ini
 [General]
+trusted_hosts[] = "analytics.example.com"
+trusted_hosts[] = "matomo.internal.example.com"
 assume_secure_protocol = 1 # 0=http 1=https
 proxy_client_headers[] = HTTP_X_FORWARDED_FOR
 proxy_client_headers[] = HTTP_X_REAL_IP
