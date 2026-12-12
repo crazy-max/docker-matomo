@@ -14,7 +14,7 @@ if [ -f "/data/config/config.ini.php" ] && grep -q '^\[database\]' "/data/config
   console config:set --section=log --key=log_level --value="$LOG_LEVEL"
 
   echo "Upgrading and setting Matomo configuration..."
-  console core:update --yes --no-interaction
+  console core:update --yes --no-interaction || exit $?
   console config:set --section=General --key=minimum_memory_limit --value=-1
 else
   echo ">>"
