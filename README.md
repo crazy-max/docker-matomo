@@ -125,8 +125,10 @@ The following environment variables are only used if you run the container as ["
 * `/data`: Contains GeoIP2 databases, configuration, installed plugins (not core ones), tmp and user folders to store
 your [custom logo](https://matomo.org/faq/new-to-piwik/faq_129/)
 
-> :warning: Note that the volume should be owned by the user/group with the specified `PUID` and `PGID`. If you
-> don't give the volume correct permissions, the container may not start.
+> [!WARNING]
+> Note that the volume should be owned by the user/group with the specified
+> `PUID` and `PGID`. If you don't give the volume correct permissions, the
+> container may not start.
 
 ## Ports
 
@@ -164,7 +166,9 @@ docker run -d -p 8000:8000 --name matomo \
   crazymax/matomo:latest
 ```
 
->:warning: You will need to have your own database server to connect to as this only runs Matomo.
+> [!WARNING]
+> You will need to have your own database server to connect to as this only runs
+> Matomo.
 
 ## Upgrade
 
