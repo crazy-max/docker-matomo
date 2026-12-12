@@ -36,7 +36,6 @@ services:
   db:
     image: mariadb:${MARIADB_VERSION}
     command:
-      - "mysqld"
       - "--log-warnings=2"
       - "--character-set-server=utf8mb4"
       - "--collation-server=utf8mb4_unicode_ci"
@@ -44,7 +43,6 @@ services:
       - "--max_allowed_packet=${MYSQL_MAX_ALLOWED_PACKET}"
       - "--wait-timeout=${MYSQL_WAIT_TIMEOUT}"
       - "--innodb-buffer-pool-size=${MYSQL_IDB_BUFFER_POOL_SIZE}"
-      - "--innodb-buffer-pool-instances=${MYSQL_IDB_BUFFER_POOL_INSTANCES}"
     volumes:
       - "${ROOT_DIR}/db:/var/lib/mysql"
     environment:
