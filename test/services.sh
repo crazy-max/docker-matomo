@@ -23,3 +23,7 @@ for service in $disabled; do
 done
 
 /usr/local/bin/healthcheck
+
+if [ "${SIDECAR_CRON:-0}" != "1" ]; then
+  curl -fsSL -o /dev/null http://127.0.0.1:8000/
+fi
